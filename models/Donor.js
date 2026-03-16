@@ -9,7 +9,7 @@ const Donor = sequelize.define('Donor', {
     }, Name: {
         type: Sequelize.STRING, allowNull: false
     }, Age: {
-        type: Sequelize.INTEGER, allowNull: false
+        type: Sequelize.INTEGER, allowNull: true
     }, PhoneNumber: {
         type: Sequelize.STRING, allowNull: false
     }, Gender: {
@@ -17,7 +17,7 @@ const Donor = sequelize.define('Donor', {
     }, LastDonationDate: {
         type: Sequelize.DATEONLY, allowNull: true
     }, BloodType: {
-        type: Sequelize.ENUM('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'), allowNull: false
+        type: Sequelize.ENUM('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'), allowNull: true
     }, HealthStatus: {
         type: Sequelize.STRING, allowNull: true
     }, Country: {

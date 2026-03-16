@@ -7,8 +7,12 @@ const BloodUint = sequelize.define('BloodUint', {
     }, BloodType: {
         type: Sequelize.ENUM('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'), allowNull: false
     }, Status: {
-        type: Sequelize.ENUM('pending', 'approved', 'rejected'), allowNull: false, defaultValue: 'pending'
-    }, ExpirtDate: {}, CollecationData: {}
+        type: Sequelize.ENUM('available', 'used', 'expired'), allowNull: false, defaultValue: 'available'
+    }, ExpiryDate: {
+        type: Sequelize.DATEONLY, allowNull: true
+    }, CollectionDate: {
+        type: Sequelize.DATEONLY, allowNull: true
+    }
 });
 
 module.exports = BloodUint;
