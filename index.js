@@ -12,8 +12,9 @@ const HospitalBloodBank = require('./models/HospitalBloodBank');
 const Patient = require('./models/Patient');
 const HospitalBloodBankInventory = require('./models/HospitalBloodBankInventory');
 
-const authRoutes  = require('./routes/auth');
+const authRoutes = require('./routes/auth');
 const donorRoutes = require('./routes/donor');
+const profileRoutes = require('./routes/profile');
 
 const app = express();
 app.use(express.json());
@@ -38,6 +39,7 @@ HospitalBloodBankInventory.belongsTo(HospitalBloodBank, {foreignKey: 'Bankid'});
 
 app.use('/auth', authRoutes);
 app.use('/donors', donorRoutes);
+app.use('/profile', profileRoutes);
 
 sequelize.sync({force: false})
     .then(result => {

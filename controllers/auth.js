@@ -29,8 +29,6 @@ const login = async (req, res, next) => {
         const {Nationalid} = req.body;
         const nationalIdError = validateNationalId(Nationalid);
         if (nationalIdError) return res.status(400).json({message: nationalIdError});
-        console.log(Nationalid);
-        console.log(Nationalid.length);
         const donor = await Donor.findOne({where: {Nationalid}});
         if (!donor) return res.status(400).json({message: 'مش موجود!'});
         const token = jwt.sign({id: donor.Donorid}, SECRET, {expiresIn: '7d'});

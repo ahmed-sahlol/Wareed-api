@@ -1,0 +1,24 @@
+const Donor = require('../models/Donor');
+
+const getProfile = async (req, res, next) => {
+    try {
+        const id = req.donor.id;
+        const me = await Donor.findByPk(id);
+        if (!me) return res.status(404).json({message: 'مش موجود!'});
+        res.status(200).json(me);
+    } catch (err) {
+        res.status(500).json({error: err.message});
+    }
+};
+
+const updateProfile = async (req, res, next) => {
+    try {
+        const id = req.donor.id;
+        await Donor.update(req.body, {where: {Donorid: id}});
+        res.status(200).json({message: 'تم التعديل!'});
+    } catch (err) {
+        res.status(500).json({error: err.message});
+    }
+};
+
+module.exports = {getProfile, updateProfile};
