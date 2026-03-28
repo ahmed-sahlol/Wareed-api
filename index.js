@@ -4,13 +4,11 @@ const cors = require('cors');
 const sequelize = require('./config/database');
 
 const Donor = require('./models/Donor');
-const DonationRequest = require('./models/DonationRequest');
 const BloodBank = require('./models/BloodBank');
-const BloodUnit = require('./models/BloodUnit');
-const Hospital = require('./models/Hospital');
-const HospitalBloodBank = require('./models/HospitalBloodBank');
-const Patient = require('./models/Patient');
-const HospitalBloodBankInventory = require('./models/HospitalBloodBankInventory');
+const DonationRequest = require('./models/DonationRequest');
+const BloodBag = require('./models/BloodBag');
+const InventorySummary = require('./models/InventorySummary');
+const PatientVisit = require('./models/PatientVisit');
 
 const authRoutes = require('./routes/auth');
 const donorRoutes = require('./routes/donor');
@@ -21,21 +19,22 @@ app.use(express.json());
 app.use(cors());
 app.use(bodyparser.urlencoded({extended: false}));
 
-Donor.hasMany(DonationRequest, {foreignKey: 'Donorid'});
-DonationRequest.belongsTo(Donor, {foreignKey: 'Donorid'});
-
-BloodBank.hasMany(BloodUnit, {foreignKey: 'Bankid'});
-BloodUnit.belongsTo(BloodBank, {foreignKey: 'Bankid'});
-
-Hospital.hasMany(HospitalBloodBank, {foreignKey: 'Hospitalid'});
-HospitalBloodBank.belongsTo(Hospital, {foreignKey: 'Hospitalid'});
-
-Patient.belongsToMany(HospitalBloodBank, {through: 'PatientBloodBank', foreignKey: 'Patientid'});
-HospitalBloodBank.belongsToMany(Patient, {through: 'PatientBloodBank', foreignKey: 'Bankid'});
-
-HospitalBloodBank.hasOne(HospitalBloodBankInventory, {foreignKey: 'Bankid'});
-HospitalBloodBankInventory.belongsTo(HospitalBloodBank, {foreignKey: 'Bankid'});
-
+BloodBank.hasMany(Donor, {foreignKey: 'Bank_ID'});
+Donor.belongsTo(BloodBank, {foreignKey: 'Bank_ID'});
+Donor.hasMany(DonationRequest, {foreignKey: 'Donor_ID'});
+DonationRequest.belongsTo(Donor, {foreignKey: 'Donor_ID'});
+BloodBank.hasMany(DonationRequest, {foreignKey: 'Bank_ID'});
+DonationRequest.belongsTo(BloodBank, {foreignKey: 'Bank_ID'});
+Donor.hasMany(BloodBag, {foreignKey: 'Donor_ID'});
+BloodBag.belongsTo(Donor, {foreignKey: 'Donor_ID'});
+BloodBank.hasMany(BloodBag, {foreignKey: 'Bank_ID'});
+BloodBag.belongsTo(BloodBank, {foreignKey: 'Bank_ID'});
+BloodBank.hasMany(InventorySummary, {foreignKey: 'Bank_ID'});
+InventorySummary.belongsTo(BloodBank, {foreignKey: 'Bank_ID'});
+BloodBank.hasMany(PatientVisit, {foreignKey: 'Bank_ID'});
+PatientVisit.belongsTo(BloodBank, {foreignKey: 'Bank_ID'});
+PatientVisit.hasMany(BloodBag, {foreignKey: 'Visit_ID'});
+BloodBag.belongsTo(PatientVisit, {foreignKey: 'Visit_ID'});
 
 app.use('/auth', authRoutes);
 app.use('/donors', donorRoutes);

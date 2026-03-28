@@ -1,18 +1,20 @@
 const Sequelize = require('sequelize');
 const sequelize = require('../config/database');
 
-const BloodBank = sequelize.define('BloodBank', {
-    Bankid: {
+const BloodBank = sequelize.define('BLOOD_BANKS', {
+    Bank_ID: {
         type: Sequelize.INTEGER, autoIncrement: true, allowNull: false, primaryKey: true
-    }, Name: {
+    }, Bank_Name: {
         type: Sequelize.STRING, allowNull: false
-    }, Capacity: {
-        type: Sequelize.INTEGER
-    }, Governorate: {
+    }, Location: {
+        type: Sequelize.STRING, allowNull: false
+    }, Phone: {
         type: Sequelize.STRING, allowNull: true
-    }, Street: {
-        type: Sequelize.STRING, allowNull: true
+    }, Email: {
+        type: Sequelize.STRING, allowNull: false, unique: true
+    }, Password: {
+        type: Sequelize.STRING, allowNull: false
     }
-});
+}, {tableName: 'BLOOD_BANKS', timestamps: false});
 
 module.exports = BloodBank;

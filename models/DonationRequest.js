@@ -1,18 +1,24 @@
 const Sequelize = require('sequelize');
 const sequelize = require('../config/database');
 
-const DonationRequset = sequelize.define('DonationRequset', {
-    Requsetid: {
+const DonationRequest = sequelize.define('DONATION_REQUESTS', {
+    Request_ID: {
         type: Sequelize.INTEGER, autoIncrement: true, allowNull: false, primaryKey: true
-    }, Date: {
-        type: Sequelize.DATEONLY, allowNull: true
+    }, Donor_ID: {
+        type: Sequelize.INTEGER, allowNull: false
+    }, Bank_ID: {
+        type: Sequelize.INTEGER, allowNull: false
+    }, Request_Date: {
+        type: Sequelize.DATE, allowNull: false
+    }, Request_Origin: {
+        type: Sequelize.STRING, allowNull: false
+    }, Donation_Type: {
+        type: Sequelize.STRING, allowNull: false
+    }, Anemia_Status: {
+        type: Sequelize.BOOLEAN, allowNull: false
     }, Status: {
-        type: Sequelize.ENUM('pending', 'approved', 'rejected'), allowNull: false, defaultValue: 'pending'
-    }, Diseases: {
-        type: Sequelize.STRING, allowNull: true
-    }, ChronicDiseases: {
-        type: Sequelize.STRING, allowNull: true
+        type: Sequelize.STRING, allowNull: false, defaultValue: 'pending'
     }
-});
+}, {tableName: 'DONATION_REQUESTS', timestamps: false});
 
-module.exports = DonationRequset;
+module.exports = DonationRequest;

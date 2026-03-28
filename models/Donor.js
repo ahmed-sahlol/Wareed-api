@@ -1,31 +1,32 @@
 const Sequelize = require('sequelize');
 const sequelize = require('../config/database');
 
-const Donor = sequelize.define('Donor', {
-    Donorid: {
-        type: Sequelize.INTEGER, allowNull: false, autoIncrement: true, primaryKey: true
-    }, Nationalid: {
+const Donor = sequelize.define('DONORS', {
+    Donor_ID: {
+        type: Sequelize.INTEGER, autoIncrement: true, allowNull: false, primaryKey: true
+    }, National_ID: {
         type: Sequelize.STRING, allowNull: false, unique: true
-    }, Name: {
-        type: Sequelize.STRING, allowNull: false
-    }, Age: {
-        type: Sequelize.INTEGER, allowNull: true
-    }, PhoneNumber: {
+    }, Full_Name: {
         type: Sequelize.STRING, allowNull: false
     }, Gender: {
-        type: Sequelize.ENUM('male', 'female'), allowNull: false
-    }, LastDonationDate: {
+        type: Sequelize.STRING, allowNull: false
+    }, Birth_Date: {
+        type: Sequelize.DATEONLY, allowNull: false
+    }, Phone: {
+        type: Sequelize.STRING, allowNull: false
+    }, Email: {
+        type: Sequelize.STRING, allowNull: false
+    }, Blood_Group: {
+        type: Sequelize.STRING, allowNull: true
+    }, Is_Healthy: {
+        type: Sequelize.BOOLEAN, allowNull: true
+    }, Last_Donation_Date: {
         type: Sequelize.DATEONLY, allowNull: true
-    }, BloodType: {
-        type: Sequelize.ENUM('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'), allowNull: true
-    }, HealthStatus: {
-        type: Sequelize.STRING, allowNull: true
-    }, Country: {
-        type: Sequelize.STRING, allowNull: true
+    }, Bank_ID: {
+        type: Sequelize.INTEGER, allowNull: true
     }, Governorate: {
-        type: Sequelize.STRING, allowNull: true
-    }, Street: {
-        type: Sequelize.STRING, allowNull: true
+        type: Sequelize.STRING, allowNull: false
     }
-});
+}, {tableName: 'DONORS', timestamps: false});
+
 module.exports = Donor;
