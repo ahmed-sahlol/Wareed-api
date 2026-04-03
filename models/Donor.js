@@ -25,7 +25,7 @@ const Donor = sequelize.define('DONORS', {
     }, Bank_ID: {
         type: Sequelize.INTEGER, allowNull: true
     }, Governorate: {
-        type: Sequelize.STRING, allowNull: false
+        type: Sequelize.STRING, allowNull: true
     }
 }, {tableName: 'DONORS', timestamps: false});
 
