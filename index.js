@@ -13,6 +13,8 @@ const PatientVisit = require('./models/PatientVisit');
 const authRoutes = require('./routes/auth');
 const donorRoutes = require('./routes/donor');
 const profileRoutes = require('./routes/profile');
+const donationRequestRoutes = require('./routes/donationRequest');
+const bloodBankRoutes = require('./routes/bloodBank');
 
 const app = express();
 app.use(express.json());
@@ -39,6 +41,8 @@ BloodBag.belongsTo(PatientVisit, {foreignKey: 'Visit_ID'});
 app.use('/auth', authRoutes);
 app.use('/donors', donorRoutes);
 app.use('/profile', profileRoutes);
+app.use('/bloodbanks', bloodBankRoutes);
+app.use('/donation-requests', donationRequestRoutes);
 
 sequelize.sync({force: false})
     .then(result => {

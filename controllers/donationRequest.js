@@ -1,0 +1,42 @@
+const DonationRequest = require('../models/DonationRequest');
+const Donor = require('../models/Donor');
+
+const createRequest = async (req, res) => {
+    try {
+        const Donor_ID = req.donor.id;
+        console.log("Hi");
+        const {Bank_ID, Donation_Type, Request_Origin, Anemia_Status} = req.body;
+        const donor = await Donor.findByPk(Donor_ID);
+        if (!donor) return res.status(404).json({message: 'المتبرع مش موجود!'});
+        // if (!donor.Is_Healthy) return res.status(400).json({message: 'مش مسموح بالتبرع دلوقتي!'});
+        const request = await DonationRequest.create({
+            Donor_ID, Bank_ID, Donation_Type, Request_Origin, Anemia_Status, Request_Date: new Date(), Status: 'pending'
+        });
+        res.status(201).json({message: 'تم إرسال الطلب!', request});
+
+    } catch (err) {
+        res.status(500).json({error: err.message});
+    }
+};
+
+const getMyRequests = async (req, res) => {
+    try {
+        const Donor_ID = req.donor.id;
+        const requests = await DonationRequest.findAll({where: {Donor_ID}});
+        res.status(200).json(requests);
+    } catch (err) {
+        res.status(500).json({error: err.message});
+    }
+};
+
+const getRequestById = async (req, res) => {
+    try {
+        const request = await DonationRequest.findByPk(req.params.id);
+        if (!request) return res.status(404).json({message: 'مش موجود!'});
+        res.status(200).json(request);
+    } catch (err) {
+        res.status(500).json({error: err.message});
+    }
+};
+
+module.exports = {createRequest, getMyRequests, getRequestById};
