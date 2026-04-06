@@ -18,6 +18,12 @@ const DonationRequest = sequelize.define('DONATION_REQUESTS', {
         type: Sequelize.BOOLEAN, allowNull: false
     }, Status: {
         type: Sequelize.STRING, allowNull: false, defaultValue: 'pending'
+    }, Weight: {
+        type: Sequelize.FLOAT, allowNull: true
+    }, ChronicDiseases: {
+        type: Sequelize.STRING, allowNull: true
+    }, Medications: {
+        type: Sequelize.STRING, allowNull: true
     }
 }, {tableName: 'DONATION_REQUESTS', timestamps: false});
 
