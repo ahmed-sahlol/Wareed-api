@@ -7,15 +7,17 @@ const createRequest = async (req, res) => {
         const {Bank_ID, Donation_Type, Request_Origin, Anemia_Status, Weight, ChronicDiseases, Medications} = req.body;
         const donor = await Donor.findByPk(Donor_ID);
         if (!donor) return res.status(404).json({message: 'المتبرع مش موجود!'});
+        const bank = await BloodBank.findByPk(Bank_ID);
+        if (!bank) return res.status(404).json({message: 'البنك مش موجود!'});
         const request = await DonationRequest.create({
             Donor_ID,
             Bank_ID,
             Donation_Type,
-            Request_Origin,
             Anemia_Status,
             Weight,
             ChronicDiseases,
             Medications,
+            Request_Origin: bank.Location,
             Request_Date: new Date(),
             Status: 'pending'
         });
