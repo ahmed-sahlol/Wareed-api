@@ -31,7 +31,9 @@ const createRequest = async (req, res) => {
 const getMyRequests = async (req, res) => {
     try {
         const Donor_ID = req.donor.id;
-        const requests = await DonationRequest.findAll({where: {Donor_ID}});
+        const requests = await DonationRequest.findAll({
+            where: {Donor_ID}, include: [{model: BloodBank, attributes: ['Bank_Name', 'Location']}]
+        });
         res.status(200).json(requests);
     } catch (err) {
         res.status(500).json({error: err.message});
