@@ -2,10 +2,19 @@ const BloodBank = require('../models/BloodBank');
 
 const getAllBanks = async (req, res) => {
     try {
-        const banks = await BloodBank.findAll({
-            attributes: {exclude: ['Password']}
-        });
+        const {governorate} = req.query;
+        const where = governorate ? {Location: governorate} : {};
+        const banks = await BloodBank.findAll({where, attributes: {exclude: ['Password']}});
         res.status(200).json(banks);
+    } catch (err) {
+        res.status(500).json({error: err.message});
+    }
+};
+
+const getGovernorates = async (req, res, next) => {
+    try {
+        const governorates = await BloodBank.findAll({attributes: ['Location'], group: ['Location'],});
+        res.status(200).json(governorates.map(b => b.Location));
     } catch (err) {
         res.status(500).json({error: err.message});
     }
@@ -52,4 +61,4 @@ const deleteBank = async (req, res) => {
     }
 };
 
-module.exports = {getAllBanks, getBankById, createBank, updateBank, deleteBank};
+module.exports = {getAllBanks, getBankById, createBank, updateBank, deleteBank, getGovernorates};
