@@ -44,7 +44,7 @@ app.use('/profile', profileRoutes);
 app.use('/bloodbanks', bloodBankRoutes);
 app.use('/donation-requests', donationRequestRoutes);
 
-sequelize.sync({force: true})
+sequelize.sync({force: false})
     .then(result => {
         console.log("database is worked");
         app.listen(3000, () => {
