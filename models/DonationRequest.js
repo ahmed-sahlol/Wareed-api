@@ -24,6 +24,8 @@ const DonationRequest = sequelize.define('DONATION_REQUESTS', {
         type: Sequelize.STRING, allowNull: true
     }, Medications: {
         type: Sequelize.STRING, allowNull: true
+    }, Blood_Group: {
+        type: Sequelize.STRING, allowNull: true
     }
 }, {tableName: 'DONATION_REQUESTS', timestamps: false});
 
