@@ -5,7 +5,7 @@ const BloodBank = require('../models/BloodBank');
 const createRequest = async (req, res) => {
     try {
         const Donor_ID = req.donor.id;
-        const {Bank_ID, Donation_Type, Anemia_Status, Weight, ChronicDiseases, Medications, Blood_Group} = req.body;
+        const {Bank_ID, Anemia_Status, Weight, ChronicDiseases, Medications, Blood_Group} = req.body;
         const donor = await Donor.findByPk(Donor_ID);
         if (!donor) return res.status(404).json({message: 'المتبرع مش موجود!'});
         const bank = await BloodBank.findByPk(Bank_ID);
@@ -13,7 +13,7 @@ const createRequest = async (req, res) => {
         const request = await DonationRequest.create({
             Donor_ID,
             Bank_ID,
-            Donation_Type,
+            Donation_Type: 'whole blood',
             Anemia_Status,
             Weight,
             ChronicDiseases,
