@@ -9,13 +9,14 @@ const DonationRequest = require('./models/DonationRequest');
 const BloodBag = require('./models/BloodBag');
 const InventorySummary = require('./models/InventorySummary');
 const PatientVisit = require('./models/PatientVisit');
+const Notification = require('./models/Notification');
 
 const authRoutes = require('./routes/auth');
 const donorRoutes = require('./routes/donor');
 const profileRoutes = require('./routes/profile');
 const donationRequestRoutes = require('./routes/donationRequest');
 const bloodBankRoutes = require('./routes/bloodBank');
-const Notification = require('./models/Notification');
+const notificationRoutes = require('./routes/notification');
 
 const app = express();
 app.use(express.json());
@@ -46,6 +47,7 @@ app.use('/donors', donorRoutes);
 app.use('/profile', profileRoutes);
 app.use('/bloodbanks', bloodBankRoutes);
 app.use('/donation-requests', donationRequestRoutes);
+app.use('/notifications', notificationRoutes);
 
 sequelize.sync({alter: true})
     .then(result => {
