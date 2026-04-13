@@ -10,6 +10,8 @@ const Notification = sequelize.define('NOTIFICATIONS', {
         type: Sequelize.STRING, allowNull: false
     }, IsRead: {
         type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false
+    }, Status: {
+        type: Sequelize.STRING, allowNull: false, defaultValue: 'pending'
     }
 }, {tableName: 'NOTIFICATIONS', timestamps: true});
 

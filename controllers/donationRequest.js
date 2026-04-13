@@ -27,11 +27,13 @@ const createRequest = async (req, res) => {
             Status: ok
         });
         let Message = 'تم قبول طلبك و سيتم التواصل';
+
         if (ok !== "approved") {
             if (Anemia_Status) Message = `انت مصاب بالانيميا برجاء العوده الي طبيبك`;
             else Message = `انت مصاب بالنحافه برجاء العوده الي طبيبك`;
         }
-        await Notification.create({Donor_ID: Donor_ID, Message, IsRead: false});
+        await Notification.create({Donor_ID: Donor_ID, Message, IsRead: false, Status: ok});
+
         res.status(201).json({message: 'تم إرسال الطلب!', request});
     } catch (err) {
         res.status(500).json({error: err.message});
