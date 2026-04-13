@@ -1,6 +1,7 @@
 const DonationRequest = require('../models/DonationRequest');
 const Donor = require('../models/Donor');
 const BloodBank = require('../models/BloodBank');
+const Notification = require('../models/Notification');
 
 const createRequest = async (req, res) => {
     try {
@@ -10,6 +11,8 @@ const createRequest = async (req, res) => {
         if (!donor) return res.status(404).json({message: 'المتبرع مش موجود!'});
         const bank = await BloodBank.findByPk(Bank_ID);
         if (!bank) return res.status(404).json({message: 'البنك مش موجود!'});
+        const ok = 'pending';
+        if (Anemia_Status || Weight < 50) ok = 'rejected';
         const request = await DonationRequest.create({
             Donor_ID,
             Bank_ID,
@@ -21,7 +24,7 @@ const createRequest = async (req, res) => {
             Blood_Group,
             Request_Origin: bank.Location,
             Request_Date: new Date(),
-            Status: 'pending'
+            Status: ok
         });
         res.status(201).json({message: 'تم إرسال الطلب!', request});
     } catch (err) {

@@ -6,5 +6,6 @@ const auth = require('../middleware/auth');
 router.post('/', auth, donationRequestController.createRequest);
 router.get('/', auth, donationRequestController.getMyRequests);
 router.get('/:id', auth, donationRequestController.getRequestById);
+router.put('/:id/status', auth, donationRequestController.updateRequestStatus);
 
 module.exports = router;

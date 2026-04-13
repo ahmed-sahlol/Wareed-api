@@ -15,6 +15,7 @@ const donorRoutes = require('./routes/donor');
 const profileRoutes = require('./routes/profile');
 const donationRequestRoutes = require('./routes/donationRequest');
 const bloodBankRoutes = require('./routes/bloodBank');
+const Notification = require('./models/Notification');
 
 const app = express();
 app.use(express.json());
@@ -37,6 +38,8 @@ BloodBank.hasMany(PatientVisit, {foreignKey: 'Bank_ID'});
 PatientVisit.belongsTo(BloodBank, {foreignKey: 'Bank_ID'});
 PatientVisit.hasMany(BloodBag, {foreignKey: 'Visit_ID'});
 BloodBag.belongsTo(PatientVisit, {foreignKey: 'Visit_ID'});
+Donor.hasMany(Notification, { foreignKey: 'Donor_ID' });
+Notification.belongsTo(Donor, { foreignKey: 'Donor_ID' });
 
 app.use('/auth', authRoutes);
 app.use('/donors', donorRoutes);
@@ -53,4 +56,3 @@ sequelize.sync({alter: true})
     }).catch(err => {
     console.log(err);
 });
-
