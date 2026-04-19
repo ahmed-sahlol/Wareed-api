@@ -11,6 +11,16 @@ const getNotifications = async (req, res) => {
     }
 };
 
+const getAllNotifications = async (req, res) => {
+    try {
+        const Donor_ID = req.donor.id;
+        const notifications = await Notification.findAll({where: {Donor_ID}, order: [['createdAt', 'DESC']]});
+        res.status(200).json({notifications: notifications});
+    } catch (err) {
+        res.status(500).json({error: err.message});
+    }
+};
+
 const markAsRead = async (req, res) => {
     try {
         const Donor_ID = req.donor.id;
@@ -21,4 +31,4 @@ const markAsRead = async (req, res) => {
     }
 };
 
-module.exports = {getNotifications, markAsRead};
+module.exports = {getNotifications, getAllNotifications, markAsRead};
