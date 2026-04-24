@@ -1,10 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const donationRequestController = require('../controllers/donationRequest');
+const donorController = require('../controllers/donor');
 const auth = require('../middleware/auth');
 
-router.post('/', auth, donationRequestController.createRequest);
-router.get('/', auth, donationRequestController.getMyRequests);
-router.get('/:id', auth, donationRequestController.getRequestById);
+router.get('/', auth, donorController.getAllDonors);
+router.get('/:id', auth, donorController.getDonorById);
+router.put('/:id', auth, donorController.updateDonor);
+router.delete('/:id', auth, donorController.deleteDonor);
 
 module.exports = router;
