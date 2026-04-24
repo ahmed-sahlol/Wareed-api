@@ -16,7 +16,7 @@ const createRequest = async (req, res) => {
             Bank_ID,
             Donation_Type: 'whole blood',
             Anemia_Status,
-            Weight,
+            Weight: Weight <= 50,
             ChronicDiseases,
             Medications,
             Blood_Group,
