@@ -22,7 +22,7 @@ const createRequest = async (req, res) => {
             Blood_Group,
             Request_Origin: bank.Location,
             Request_Date: new Date(),
-            Status: 'pending'
+            Status: 3
         });
         res.status(201).json({message: 'تم إرسال الطلب!', request});
     } catch (err) {
