@@ -23,21 +23,18 @@ app.use(express.json());
 app.use(cors());
 app.use(bodyparser.urlencoded({extended: false}));
 
-BloodBank.hasMany(Donor, {foreignKey: 'Bank_ID'});
-Donor.belongsTo(BloodBank, {foreignKey: 'Bank_ID'});
-
-Donor.hasMany(BloodBag, {foreignKey: 'Donor_ID'});
-BloodBag.belongsTo(Donor, {foreignKey: 'Donor_ID'});
-BloodBank.hasMany(BloodBag, {foreignKey: 'Bank_ID'});
-BloodBag.belongsTo(BloodBank, {foreignKey: 'Bank_ID'});
-BloodBank.hasMany(InventorySummary, {foreignKey: 'Bank_ID'});
-InventorySummary.belongsTo(BloodBank, {foreignKey: 'Bank_ID'});
-BloodBank.hasMany(PatientVisit, {foreignKey: 'Bank_ID'});
-PatientVisit.belongsTo(BloodBank, {foreignKey: 'Bank_ID'});
-PatientVisit.hasMany(BloodBag, {foreignKey: 'Visit_ID'});
-BloodBag.belongsTo(PatientVisit, {foreignKey: 'Visit_ID'});
-Donor.hasMany(Notification, {foreignKey: 'Donor_ID'});
-Notification.belongsTo(Donor, {foreignKey: 'Donor_ID'});
+BloodBank.hasMany(Donor, {foreignKey: 'Bank_ID', constraints: false});
+Donor.belongsTo(BloodBank, {foreignKey: 'Bank_ID', constraints: false});
+Donor.hasMany(DonationRequest, {foreignKey: 'Donor_ID', constraints: false});
+DonationRequest.belongsTo(Donor, {foreignKey: 'Donor_ID', constraints: false});
+BloodBank.hasMany(DonationRequest, {foreignKey: 'Bank_ID', constraints: false});
+DonationRequest.belongsTo(BloodBank, {foreignKey: 'Bank_ID', constraints: false});
+Donor.hasMany(BloodBag, {foreignKey: 'Donor_ID', constraints: false});
+BloodBag.belongsTo(Donor, {foreignKey: 'Donor_ID', constraints: false});
+BloodBank.hasMany(BloodBag, {foreignKey: 'Bank_ID', constraints: false});
+BloodBag.belongsTo(BloodBank, {foreignKey: 'Bank_ID', constraints: false});
+Donor.hasMany(Notification, {foreignKey: 'Donor_ID', constraints: false});
+Notification.belongsTo(Donor, {foreignKey: 'Donor_ID', constraints: false});
 
 app.use('/auth', authRoutes);
 app.use('/donors', donorRoutes);
