@@ -8,7 +8,7 @@ const DonationRequest = sequelize.define('DonationRequests', {
     Request_Date: {type: Sequelize.DATE, allowNull: false, field: 'RequestDate'},
     Status: {type: Sequelize.STRING, allowNull: false, defaultValue: 'pending'},
     Anemia_Status: {type: Sequelize.BOOLEAN, allowNull: true, field: 'HasAnemia'},
-    ChronicDiseases: {type: Sequelize.STRING, allowNull: true, field: 'HasChronicDiseases'},
+    ChronicDiseases: {type: Sequelize.BOOLEAN, allowNull: true, field: 'HasChronicDiseases'},
     Weight: {type: Sequelize.BOOLEAN, allowNull: true, field: 'IsWeightUnder50'},
     RejectionReason: {type: Sequelize.STRING, allowNull: true},
     Donation_Type: {type: Sequelize.STRING, allowNull: true, field: 'Type'},
