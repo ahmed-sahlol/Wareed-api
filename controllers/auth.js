@@ -20,6 +20,7 @@ const register = async (req, res) => {
         const donor = await Donor.create({Full_Name, National_ID, Gender, Phone, Birth_Date, Governorate, Email});
         res.status(201).json({message: 'تم التسجيل!', donor});
     } catch (err) {
+        console.log('Register Error:', err);
         res.status(500).json({error: err.message});
     }
 };
