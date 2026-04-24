@@ -25,10 +25,7 @@ app.use(bodyparser.urlencoded({extended: false}));
 
 BloodBank.hasMany(Donor, {foreignKey: 'Bank_ID'});
 Donor.belongsTo(BloodBank, {foreignKey: 'Bank_ID'});
-Donor.hasMany(DonationRequest, {foreignKey: 'Donor_ID'});
-DonationRequest.belongsTo(Donor, {foreignKey: 'Donor_ID'});
-BloodBank.hasMany(DonationRequest, {foreignKey: 'Bank_ID'});
-DonationRequest.belongsTo(BloodBank, {foreignKey: 'Bank_ID'});
+
 Donor.hasMany(BloodBag, {foreignKey: 'Donor_ID'});
 BloodBag.belongsTo(Donor, {foreignKey: 'Donor_ID'});
 BloodBank.hasMany(BloodBag, {foreignKey: 'Bank_ID'});
@@ -49,7 +46,7 @@ app.use('/bloodbanks', bloodBankRoutes);
 app.use('/donation-requests', donationRequestRoutes);
 app.use('/notifications', notificationRoutes);
 
-sequelize.sync({force: false})
+sequelize.authenticate()
     .then(result => {
         console.log("database is worked");
         app.listen(3000, () => {
