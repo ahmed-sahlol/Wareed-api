@@ -11,8 +11,6 @@ const createRequest = async (req, res) => {
         if (!donor) return res.status(404).json({message: 'المتبرع مش موجود!'});
         const bank = await BloodBank.findByPk(Bank_ID);
         if (!bank) return res.status(404).json({message: 'البنك مش موجود!'});
-        let ok = 'approved';
-        if (Anemia_Status || Weight < 50) ok = 'rejected';
         const request = await DonationRequest.create({
             Donor_ID,
             Bank_ID,
@@ -26,13 +24,6 @@ const createRequest = async (req, res) => {
             Request_Date: new Date(),
             Status: ok
         });
-        let Message = 'تم قبول طلبك و سيتم التواصل';
-
-        if (ok !== "approved") {
-            if (Anemia_Status) Message = `انت مصاب بالانيميا برجاء العوده الي طبيبك`; else Message = `انت مصاب بالنحافه برجاء العوده الي طبيبك`;
-        }
-        await Notification.create({Donor_ID: Donor_ID, Message, IsRead: false, Status: ok});
-
         res.status(201).json({message: 'تم إرسال الطلب!', request});
     } catch (err) {
         res.status(500).json({error: err.message});
