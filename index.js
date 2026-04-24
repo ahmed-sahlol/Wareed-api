@@ -49,7 +49,7 @@ app.use('/bloodbanks', bloodBankRoutes);
 app.use('/donation-requests', donationRequestRoutes);
 app.use('/notifications', notificationRoutes);
 
-sequelize.sync({alter: true})
+sequelize.sync({force: true})
     .then(result => {
         console.log("database is worked");
         app.listen(3000, () => {
