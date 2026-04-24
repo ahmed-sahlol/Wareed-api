@@ -26,10 +26,6 @@ const Donor = sequelize.define('Donors', {
         type: Sequelize.INTEGER, allowNull: true, field: 'BankId'
     }, Governorate: {
         type: Sequelize.STRING, allowNull: true, field: 'Governrate'
-    }, BlockReason: {
-        type: Sequelize.STRING, allowNull: true
-    }, IsBlocked: {
-        type: Sequelize.BOOLEAN, allowNull: true, defaultValue: false
     }
 }, {tableName: 'Donors', timestamps: false});
 
