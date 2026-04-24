@@ -10,7 +10,6 @@ const BloodBank = sequelize.define('BloodBanks', {
     Password: {type: Sequelize.STRING, allowNull: false},
     Governorate: {type: Sequelize.STRING, allowNull: true},
     Username: {type: Sequelize.STRING, allowNull: true},
-    IsEmergency: {type: Sequelize.BOOLEAN, allowNull: true, defaultValue: false}
 }, {tableName: 'BloodBanks', timestamps: false});
 
 module.exports = BloodBank;
