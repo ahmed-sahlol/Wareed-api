@@ -17,14 +17,14 @@ const register = async (req, res) => {
         if (nationalIdError) return res.status(400).json({message: nationalIdError});
         const find = await Donor.findOne({where: {National_ID}});
         if (find) return res.status(400).json({message: 'مسجل من قبل!'});
-        const donor = await Donor.create({Full_Name, National_ID, Gender, Phone, Birth_Date, Governorate, Email});
+        const donor = await Donor.create({
+            Full_Name, National_ID, Gender, Phone, Birth_Date, Governorate, Email, Is_Healthy: true, IsBlocked: false
+        });
         res.status(201).json({message: 'تم التسجيل!', donor});
     } catch (err) {
         console.log('Error:', JSON.stringify(err, null, 2));
         res.status(500).json({
-            error: err.message,
-            sql: err.sql,
-            original: err.parent?.message
+            error: err.message, sql: err.sql, original: err.parent?.message
         });
     }
 };
