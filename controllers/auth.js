@@ -21,7 +21,7 @@ const register = async (req, res) => {
         res.status(201).json({message: 'تم التسجيل!', donor});
     } catch (err) {
         console.log('Register Error:', err);
-        res.status(500).json({error: err.message});
+        res.status(500).json({error: err.message, details: err.toString()});
     }
 };
 const login = async (req, res, next) => {
