@@ -3,6 +3,9 @@ const Donor = require('../models/Donor');
 const BloodBank = require('../models/BloodBank');
 const Notification = require('../models/Notification');
 
+const statusMap = {1: 'pending', 2: 'approved', 3: 'rejected', 4: 'completed'};
+const bloodGroupMap = {'A+': 1, 'A-': 2, 'B+': 3, 'B-': 4, 'AB+': 5, 'AB-': 6, 'O+': 7, 'O-': 8, 'Unknown': 0};
+
 const createRequest = async (req, res) => {
     try {
         const Donor_ID = req.donor.id;
@@ -11,7 +14,6 @@ const createRequest = async (req, res) => {
         if (!donor) return res.status(404).json({message: 'المتبرع مش موجود!'});
         const bank = await BloodBank.findByPk(Bank_ID);
         if (!bank) return res.status(404).json({message: 'البنك مش موجود!'});
-        const bloodGroupMap = {'A+': 1, 'A-': 2, 'B+': 3, 'B-': 4, 'AB+': 5, 'AB-': 6, 'O+': 7, 'O-': 8, 'Unknown': 0};
         const request = await DonationRequest.create({
             Donor_ID,
             Bank_ID,
@@ -31,10 +33,6 @@ const createRequest = async (req, res) => {
             message: err.message, name: err.name, stack: err.stack, sql: err.sql, original: err.parent
         });
     }
-};
-
-const statusMap = {
-    1: 'pending', 2: 'approved', 3: 'rejected', 4: 'completed'
 };
 
 const getMyRequests = async (req, res) => {
