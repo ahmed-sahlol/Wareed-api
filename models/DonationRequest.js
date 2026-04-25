@@ -14,7 +14,7 @@ const DonationRequest = sequelize.define('DonationRequests', {
     Blood_Group: {type: Sequelize.INTEGER, allowNull: true, field: 'BloodGroup'},
     Medications: {type: Sequelize.STRING, allowNull: true, field: 'Midications'},
     Request_Origin: {type: Sequelize.STRING, allowNull: true, field: 'RequestOrigin'},
-    Status: {type: Sequelize.INTEGER, allowNull: false, defaultValue: 3}
+    Status: {type: Sequelize.INTEGER, allowNull: false, defaultValue: 1}
 }, {tableName: 'DonationRequests', timestamps: false});
 
 module.exports = DonationRequest;

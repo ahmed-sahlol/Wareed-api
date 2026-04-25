@@ -23,7 +23,7 @@ const createRequest = async (req, res) => {
             Blood_Group: bloodGroupMap[Blood_Group],
             Request_Origin: bank.Location,
             Request_Date: new Date(),
-            Status: 3
+            Status: 1
         });
         res.status(201).json({message: 'تم إرسال الطلب!', request});
     } catch (err) {
@@ -33,13 +33,18 @@ const createRequest = async (req, res) => {
     }
 };
 
+const statusMap = {
+    1: 'pending', 2: 'approved', 3: 'rejected', 4: 'completed'
+};
+
 const getMyRequests = async (req, res) => {
     try {
         const Donor_ID = req.donor.id;
         const requests = await DonationRequest.findAll({
             where: {Donor_ID}, include: [{model: BloodBank, attributes: ['Bank_Name', 'Location']}]
         });
-        res.status(200).json(requests);
+        const mappedRequests = requests.map(r => ({...r.toJSON(), Status: statusMap[r.Status] || 'unknown'}));
+        res.status(200).json(mappedRequests);
     } catch (err) {
         res.status(500).json({error: err.message});
     }
@@ -49,7 +54,8 @@ const getRequestById = async (req, res) => {
     try {
         const request = await DonationRequest.findByPk(req.params.id);
         if (!request) return res.status(404).json({message: 'مش موجود!'});
-        res.status(200).json(request);
+        const mappedRequests = request.map(r => ({...r.toJSON(), Status: statusMap[r.Status] || 'unknown'}));
+        res.status(200).json(mappedRequests);
     } catch (err) {
         res.status(500).json({error: err.message});
     }
