@@ -11,27 +11,24 @@ const createRequest = async (req, res) => {
         if (!donor) return res.status(404).json({message: 'المتبرع مش موجود!'});
         const bank = await BloodBank.findByPk(Bank_ID);
         if (!bank) return res.status(404).json({message: 'البنك مش موجود!'});
+        const bloodGroupMap = {'A+': 1, 'A-': 2, 'B+': 3, 'B-': 4, 'AB+': 5, 'AB-': 6, 'O+': 7, 'O-': 8, 'Unknown': 0};
         const request = await DonationRequest.create({
             Donor_ID,
             Bank_ID,
-            Donation_Type: 'whole blood',
-            Anemia_Status,
+            Donation_Type: 'Voluntary',
+            Anemia_Status: Anemia_Status ? true : false,
             Weight: Weight <= 50,
-            ChronicDiseases: ChronicDiseases.length > 0,
+            ChronicDiseases: ChronicDiseases ? true : false,
             Medications,
-            Blood_Group,
+            Blood_Group: bloodGroupMap[Blood_Group],
             Request_Origin: bank.Location,
             Request_Date: new Date(),
-            Status: 'pending'
+            Status: 3
         });
         res.status(201).json({message: 'تم إرسال الطلب!', request});
     } catch (err) {
         res.status(500).json({
-            message: err.message,
-            name: err.name,
-            stack: err.stack,
-            sql: err.sql,
-            original: err.parent
+            message: err.message, name: err.name, stack: err.stack, sql: err.sql, original: err.parent
         });
     }
 };
