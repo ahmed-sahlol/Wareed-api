@@ -8,10 +8,9 @@ const getNotifications = async (req, res) => {
         const Donor_ID = req.donor.id;
         const notifications = await Notification.findAll({where: {Donor_ID}, order: [['CreatedAt', 'DESC']]});
         const unread = notifications.filter(n => !n.IsRead);
-        const requests = await DonationRequest.findAll({where: {Donor_ID}});
-        const mappedNotifications = unread.map(n => ({
-            ...n.toJSON(),
-            status: requests.length > 0 ? statusMap[requests[requests.length - 1].Status] || 'unknown' : 'unknown'
+        const mappedNotifications = await Promise.all(unread.map(async (n) => {
+            const request = n.Request_ID ? await DonationRequest.findByPk(n.Request_ID) : null;
+            return {...n.toJSON(), status: request ? statusMap[request.Status] || 'unknown' : 'unknown'};
         }));
         res.status(200).json({unreadCount: unread.length, notifications: mappedNotifications});
     } catch (err) {
@@ -23,10 +22,11 @@ const getAllNotifications = async (req, res) => {
     try {
         const Donor_ID = req.donor.id;
         const notifications = await Notification.findAll({where: {Donor_ID}, order: [['CreatedAt', 'DESC']]});
-        const requests = await DonationRequest.findAll({where: {Donor_ID}});
-        const mappedNotifications = notifications.map(n => ({
-            ...n.toJSON(),
-            status: requests.length > 0 ? statusMap[requests[requests.length - 1].Status] || 'unknown' : 'unknown'
+        const mappedNotifications = await Promise.all(notifications.map(async (n) => {
+            const request = n.Request_ID ? await DonationRequest.findByPk(n.Request_ID) : null;
+            return {
+                ...n.toJSON(), status: request ? statusMap[request.Status] || 'unknown' : 'unknown'
+            };
         }));
         res.status(200).json({notifications: mappedNotifications});
     } catch (err) {
