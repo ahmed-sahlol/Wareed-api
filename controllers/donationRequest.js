@@ -53,7 +53,7 @@ const getRequestById = async (req, res) => {
         const request = await DonationRequest.findByPk(req.params.id);
         if (!request) return res.status(404).json({message: 'مش موجود!'});
         const mappedRequest = {...request.toJSON(), Status: statusMap[request.Status] || 'unknown'};
-        res.status(200).json(mappedRequests);
+        res.status(200).json(mappedRequest);
     } catch (err) {
         res.status(500).json({error: err.message});
     }
