@@ -6,6 +6,6 @@ const Notification = sequelize.define('NOTIFICATIONS', {
     Donor_ID: {type: Sequelize.INTEGER, allowNull: false},
     Message: {type: Sequelize.STRING, allowNull: false},
     IsRead: {type: Sequelize.BOOLEAN, allowNull: false, defaultValue: false}
-}, {tableName: 'NOTIFICATIONS', timestamps: true});
+}, {tableName: 'NOTIFICATIONS', timestamps: false});
 
 module.exports = Notification;
