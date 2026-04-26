@@ -1,9 +1,10 @@
 const BloodBank = require('../models/BloodBank');
+const {Sequelize} = require('sequelize');
 
 const getAllBanks = async (req, res) => {
     try {
         const {governorate} = req.query;
-        const where = governorate ? {Location: governorate} : {};
+        const where = governorate ? {Governorate: governorate} : {};
         const banks = await BloodBank.findAll({where, attributes: {exclude: ['Password']}});
         res.status(200).json(banks);
     } catch (err) {
@@ -11,10 +12,10 @@ const getAllBanks = async (req, res) => {
     }
 };
 
-const getGovernorates = async (req, res, next) => {
+const getGovernorates = async (req, res) => {
     try {
-        const governorates = await BloodBank.findAll({attributes: ['Location'], group: ['Location'],});
-        res.status(200).json(governorates.map(b => b.Location));
+        const governorates = await BloodBank.findAll({attributes: [[Sequelize.fn('DISTINCT', Sequelize.col('Governorate')), 'Governorate']],});
+        res.status(200).json(governorates.map(b => b.Governorate));
     } catch (err) {
         res.status(500).json({error: err.message});
     }
@@ -32,7 +33,10 @@ const getBankById = async (req, res) => {
 
 const createBank = async (req, res) => {
     try {
-        const bank = await BloodBank.create(req.body);
+        const {Bank_Name, Location, Phone, Email, Governorate, Password, Username} = req.body;
+        const bank = await BloodBank.create({
+            Bank_Name, Location, Phone, Email, Governorate, Password, Username, Type: 0
+        });
         res.status(201).json({message: 'تم الإضافة!', bank});
     } catch (err) {
         res.status(500).json({error: err.message});
@@ -60,5 +64,17 @@ const deleteBank = async (req, res) => {
         res.status(500).json({error: err.message});
     }
 };
+
+// const getEmergencyBanks = async (req, res) => {
+//     try {
+//         const {governorate} = req.query;
+//         const where = {IsEmergency: true};
+//         if (governorate) where.Governorate = governorate;
+//         const banks = await BloodBank.findAll({where, attributes: {exclude: ['Password']}});
+//         res.status(200).json(banks);
+//     } catch (err) {
+//         res.status(500).json({error: err.message});
+//     }
+// };
 
 module.exports = {getAllBanks, getBankById, createBank, updateBank, deleteBank, getGovernorates};
