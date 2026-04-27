@@ -14,12 +14,16 @@ const createRequest = async (req, res) => {
         if (!donor) return res.status(404).json({message: 'المتبرع مش موجود!'});
         const bank = await BloodBank.findByPk(Bank_ID);
         if (!bank) return res.status(404).json({message: 'البنك مش موجود!'});
+
+        if (Weight < 50) return res.status(201).json({message: 'طلب مرفوض بسبب نقص الوزن'});
+        if (Anemia_Status) return res.status(201).json({message: 'طلب مرفوض بسبب الانيميا'});
+
         const request = await DonationRequest.create({
             Donor_ID,
             Bank_ID,
             Donation_Type: 'Voluntary',
             Anemia_Status: Anemia_Status ? true : false,
-            Weight: Weight <= 50,
+            Weight: Weight < 50,
             ChronicDiseases: ChronicDiseases ? true : false,
             Medications,
             Blood_Group: bloodGroupMap[Blood_Group],
