@@ -35,7 +35,7 @@ const createBank = async (req, res) => {
     try {
         const {Bank_Name, Location, Phone, Email, Governorate, Password, Username} = req.body;
         const bank = await BloodBank.create({
-            Bank_Name, Location, Phone, Email, Governorate, Password, Username, Type: 0
+            Bank_Name, Location, Phone, Email, Governorate, Password, Username, IsEmergency: 0, Type: 0
         });
         res.status(201).json({message: 'تم الإضافة!', bank});
     } catch (err) {
@@ -65,16 +65,16 @@ const deleteBank = async (req, res) => {
     }
 };
 
-// const getEmergencyBanks = async (req, res) => {
-//     try {
-//         const {governorate} = req.query;
-//         const where = {IsEmergency: true};
-//         if (governorate) where.Governorate = governorate;
-//         const banks = await BloodBank.findAll({where, attributes: {exclude: ['Password']}});
-//         res.status(200).json(banks);
-//     } catch (err) {
-//         res.status(500).json({error: err.message});
-//     }
-// };
+const getEmergencyBanks = async (req, res) => {
+    try {
+        const {governorate} = req.query;
+        const where = {IsEmergency: true};
+        if (governorate) where.Governorate = governorate;
+        const banks = await BloodBank.findAll({where, attributes: {exclude: ['Password']}});
+        res.status(200).json(banks);
+    } catch (err) {
+        res.status(500).json({error: err.message});
+    }
+};
 
-module.exports = {getAllBanks, getBankById, createBank, updateBank, deleteBank, getGovernorates};
+module.exports = {getAllBanks, getBankById, createBank, updateBank, deleteBank, getGovernorates, getEmergencyBanks};
