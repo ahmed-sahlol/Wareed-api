@@ -24,7 +24,7 @@ const createRequest = async (req, res) => {
             Donation_Type: 'Voluntary',
             Anemia_Status: Anemia_Status ? true : false,
             Weight: Weight < 50,
-            ChronicDiseases: (ChronicDiseases == 'لا' ? false : true),
+            ChronicDiseases: (ChronicDiseases === 'لا' ? false : true),
             Medications,
             Blood_Group: bloodGroupMap[Blood_Group],
             Request_Origin: bank.Location,
