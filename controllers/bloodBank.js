@@ -75,7 +75,7 @@ const getEmergencyBanks = async (req, res) => {
         const {governorate} = req.query;
         const whereBank = governorate ? {Governorate: governorate} : {};
         const total = await InventorySummary.findAll({
-            where: {Current_Count: {[Op.lt]: Sequelize.col('AlertThreshold')}}, include: [{
+            where: Sequelize.literal('CurrentCount < AlertThreshold'), include: [{
                 model: BloodBank,
                 where: whereBank,
                 attributes: ['Bank_ID', 'Bank_Name', 'Governorate', 'Location', 'Phone']
