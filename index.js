@@ -35,6 +35,8 @@ BloodBank.hasMany(BloodBag, {foreignKey: 'Bank_ID', constraints: false});
 BloodBag.belongsTo(BloodBank, {foreignKey: 'Bank_ID', constraints: false});
 Donor.hasMany(Notification, {foreignKey: 'Donor_ID', constraints: false});
 Notification.belongsTo(Donor, {foreignKey: 'Donor_ID', constraints: false});
+BloodBank.hasMany(InventorySummary, {foreignKey: 'Bank_ID', constraints: false});
+InventorySummary.belongsTo(BloodBank, {foreignKey: 'Bank_ID', constraints: false});
 
 app.use('/auth', authRoutes);
 app.use('/donors', donorRoutes);
