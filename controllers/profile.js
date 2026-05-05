@@ -21,4 +21,16 @@ const updateProfile = async (req, res, next) => {
     }
 };
 
-module.exports = {getProfile, updateProfile};
+const saveFcmToken = async (req, res) => {
+    try {
+        const id = req.donor.id;
+        const {fcm_token} = req.body;
+        if (!fcm_token) return res.status(400).json({message: 'الـ token مطلوب!'});
+        await Donor.update({FCM_Token: fcm_token}, {where: {Donor_ID: id}});
+        res.status(200).json({message: 'تم الحفظ!'});
+    } catch (err) {
+        res.status(500).json({error: err.message});
+    }
+};
+
+module.exports = {getProfile, updateProfile, saveFcmToken};

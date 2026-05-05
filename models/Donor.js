@@ -26,7 +26,7 @@ const Donor = sequelize.define('Donors', {
         type: Sequelize.INTEGER, allowNull: true, field: 'BankId'
     }, Governorate: {
         type: Sequelize.STRING, allowNull: true, field: 'Governrate'
-    }
+    }, FCM_Token: {type: Sequelize.STRING(500), allowNull: true, field: 'FCMToken'}
 }, {tableName: 'Donors', timestamps: false});
 
 module.exports = Donor;
