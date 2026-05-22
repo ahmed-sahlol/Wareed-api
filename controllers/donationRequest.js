@@ -43,9 +43,7 @@ const createRequest = async (req, res) => {
         });
         res.status(201).json({message: 'تم إرسال الطلب!', request});
     } catch (err) {
-        res.status(500).json({
-            message: err.message, name: err.name, stack: err.stack, sql: err.sql, original: err.parent
-        });
+        res.status(500).json({message: err.message, name: err.name, stack: err.stack, sql: err.sql, original: err.parent});
     }
 };
 
