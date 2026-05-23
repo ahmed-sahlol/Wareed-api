@@ -28,7 +28,7 @@ const createRequest = async (req, res) => {
         }
 
         if (!donor.Is_Healthy) return res.status(400).json({message: 'طلب مرفوض بسبب مرض سابق برجاء العوده للمستفشي'});
-        if (Weight < 50) return res.status(400).json({message: 'طلب مرفوض بسبب نقص الوزن'});
+        if (Weight) return res.status(400).json({message: 'طلب مرفوض بسبب نقص الوزن'});
         if (Anemia_Status) return res.status(400).json({message: 'طلب مرفوض بسبب الانيميا'});
 
         const request = await DonationRequest.create({
@@ -36,7 +36,7 @@ const createRequest = async (req, res) => {
             Bank_ID,
             Donation_Type: 'Voluntary',
             Anemia_Status: Anemia_Status ? true : false,
-            Weight: Weight < 50,
+            Weight: Weight,
             ChronicDiseases: ChronicDiseases === true,
             Medications,
             Blood_Group: bloodGroupMap[Blood_Group],
