@@ -27,9 +27,9 @@ const createRequest = async (req, res) => {
             if (diffDays < 90) return res.status(400).json({message: 'لا يمكن التبرع الآن، يجب الانتظار 3 شهور بين كل عملية تبرع'});
         }
 
-        if (!donor.Is_Healthy) return res.status(400).json({message: 'طلب مرفوض بسبب مرض سابق برجاء العوده للمستفشي'});
-        if (Weight) return res.status(400).json({message: 'طلب مرفوض بسبب نقص الوزن'});
-        if (Anemia_Status) return res.status(400).json({message: 'طلب مرفوض بسبب الانيميا'});
+        if (!donor.Is_Healthy) return res.status(400).json({message: 'طلبك مرفوض بسبب مرض سابق برجاء العوده للمستفشي'});
+        if (Weight) return res.status(400).json({message: 'طلبك مرفوض بسبب نقص الوزن'});
+        if (Anemia_Status) return res.status(400).json({message: 'طلبك مرفوض بسبب الانيميا'});
 
         const request = await DonationRequest.create({
             Donor_ID,
