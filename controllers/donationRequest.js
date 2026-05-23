@@ -16,7 +16,10 @@ const createRequest = async (req, res) => {
         const bank = await BloodBank.findByPk(Bank_ID);
         if (!bank) return res.status(404).json({message: 'البنك مش موجود!'});
 
-        const lastRequest = await DonationRequest.findOne({where: {Donor_ID}, order: [['Request_Date', 'DESC']]});
+        const lastRequest = await DonationRequest.findOne({
+            where: {Donor_ID, Status: 4}, order: [['Request_Date', 'DESC']]
+        });
+
         if (lastRequest) {
             const lastDate = new Date(lastRequest.Request_Date);
             const now = new Date();
@@ -43,7 +46,9 @@ const createRequest = async (req, res) => {
         });
         res.status(201).json({message: 'تم إرسال الطلب!', request});
     } catch (err) {
-        res.status(500).json({message: err.message, name: err.name, stack: err.stack, sql: err.sql, original: err.parent});
+        res.status(500).json({
+            message: err.message, name: err.name, stack: err.stack, sql: err.sql, original: err.parent
+        });
     }
 };
 
