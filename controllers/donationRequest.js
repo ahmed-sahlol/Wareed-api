@@ -2,6 +2,7 @@ const DonationRequest = require('../models/DonationRequest');
 const Donor = require('../models/Donor');
 const BloodBank = require('../models/BloodBank');
 const Notification = require('../models/Notification');
+const {sendError} = require('../utils/errors');
 
 const statusMap = {1: 'pending', 2: 'approved', 3: 'rejected', 4: 'completed'};
 const bloodGroupMap = {'A+': 1, 'A-': 2, 'B+': 3, 'B-': 4, 'AB+': 5, 'AB-': 6, 'O+': 7, 'O-': 8, 'Unknown': 0};
@@ -46,9 +47,7 @@ const createRequest = async (req, res) => {
         });
         res.status(201).json({message: 'تم إرسال الطلب!', request});
     } catch (err) {
-        res.status(500).json({
-            message: err.message, name: err.name, stack: err.stack, sql: err.sql, original: err.parent
-        });
+        sendError(res, err);
     }
 };
 
@@ -61,18 +60,18 @@ const getMyRequests = async (req, res) => {
         const mappedRequests = requests.map(r => ({...r.toJSON(), Status: statusMap[r.Status] || 'unknown'}));
         res.status(200).json(mappedRequests);
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 
 const getRequestById = async (req, res) => {
     try {
-        const request = await DonationRequest.findByPk(req.params.id);
+        const request = await DonationRequest.findOne({where: {Request_ID: req.params.id, Donor_ID: req.donor.id}});
         if (!request) return res.status(404).json({message: 'مش موجود!'});
         const mappedRequest = {...request.toJSON(), Status: statusMap[request.Status] || 'unknown'};
         res.status(200).json(mappedRequest);
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 

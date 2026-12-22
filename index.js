@@ -1,6 +1,7 @@
 const express = require('express');
 const bodyparser = require('body-parser');
 const cors = require('cors');
+const env = require('./config/env');
 const sequelize = require('./config/database');
 
 const Donor = require('./models/Donor');
@@ -45,12 +46,16 @@ app.use('/bloodbanks', bloodBankRoutes);
 app.use('/donation-requests', donationRequestRoutes);
 app.use('/notifications', notificationRoutes);
 
-sequelize.authenticate()
-    .then(result => {
-        console.log("database is worked");
-        app.listen(3000, () => {
-            console.log("server is on");
-        });
-    }).catch(err => {
-    console.log(err);
-});
+if (require.main === module) {
+    sequelize.authenticate()
+        .then(() => {
+            console.log('Database connected');
+            app.listen(env.PORT, () => {
+                console.log(`Server running on port ${env.PORT}`);
+            });
+        }).catch(err => {
+        console.error(err);
+    });
+}
+
+module.exports = app;

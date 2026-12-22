@@ -1,9 +1,10 @@
 const {Sequelize} = require('sequelize');
+const env = require('./env');
 
-const sequelize = new Sequelize('db47707', 'db47707', '5x+Xb!S9E4%t', {
-    host: 'db47707.public.databaseasp.net', dialect: 'mssql', dialectOptions: {
+const sequelize = new Sequelize(env.DB_NAME, env.DB_USER, env.DB_PASSWORD, {
+    host: env.DB_HOST, dialect: 'mssql', dialectOptions: {
         options: {
-            encrypt: true, trustServerCertificate: true
+            encrypt: true, trustServerCertificate: env.DB_TRUST_SERVER_CERTIFICATE
         }
     }, logging: false
 });

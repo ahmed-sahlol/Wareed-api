@@ -1,6 +1,10 @@
 const BloodBank = require('../models/BloodBank');
 const InventorySummary = require('../models/InventorySummary');
 const {Sequelize, Op} = require('sequelize');
+const {sendError} = require('../utils/errors');
+const {pick} = require('../utils/pick');
+
+const EDITABLE_FIELDS = ['Bank_Name', 'Location', 'Phone', 'Email', 'Governorate', 'Username', 'Password', 'Type', 'IsEmergency'];
 
 const bloodGroupMap = {
     0: 'Unknown', 1: 'A+', 2: 'A-', 3: 'B+', 4: 'B-', 5: 'AB+', 6: 'AB-', 7: 'O+', 8: 'O-'
@@ -13,7 +17,7 @@ const getAllBanks = async (req, res) => {
         const banks = await BloodBank.findAll({where, attributes: {exclude: ['Password']}});
         res.status(200).json(banks);
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 
@@ -22,7 +26,7 @@ const getGovernorates = async (req, res) => {
         const governorates = await BloodBank.findAll({attributes: [[Sequelize.fn('DISTINCT', Sequelize.col('Governorate')), 'Governorate']],});
         res.status(200).json(governorates.map(b => b.Governorate));
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 
@@ -32,7 +36,7 @@ const getBankById = async (req, res) => {
         if (!bank) return res.status(404).json({message: 'مش موجود!'});
         res.status(200).json(bank);
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 
@@ -44,7 +48,7 @@ const createBank = async (req, res) => {
         });
         res.status(201).json({message: 'تم الإضافة!', bank});
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 
@@ -52,10 +56,10 @@ const updateBank = async (req, res) => {
     try {
         const bank = await BloodBank.findByPk(req.params.id);
         if (!bank) return res.status(404).json({message: 'مش موجود!'});
-        await BloodBank.update(req.body, {where: {Bank_ID: req.params.id}});
+        await BloodBank.update(pick(req.body, EDITABLE_FIELDS), {where: {Bank_ID: req.params.id}});
         res.status(200).json({message: 'تم التعديل!'});
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 
@@ -66,7 +70,7 @@ const deleteBank = async (req, res) => {
         await BloodBank.destroy({where: {Bank_ID: req.params.id}});
         res.status(200).json({message: 'تم الحذف!'});
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 
@@ -95,12 +99,11 @@ const getEmergencyBanks = async (req, res) => {
                 };
             }
             const group = bloodGroupMap[item.Blood_Group];
-            if (group && group !== 'Unknown' && !curr[id].needed_blood_groups.includes(group))
-                curr[id].needed_blood_groups.push(group);
+            if (group && group !== 'Unknown' && !curr[id].needed_blood_groups.includes(group)) curr[id].needed_blood_groups.push(group);
         }
         res.status(200).json(Object.values(curr));
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 

@@ -1,4 +1,8 @@
 const Donor = require('../models/Donor');
+const {sendError} = require('../utils/errors');
+const {pick} = require('../utils/pick');
+
+const EDITABLE_FIELDS = ['Full_Name', 'Gender', 'Phone', 'Birth_Date', 'Email', 'Blood_Group', 'Governorate'];
 
 const getProfile = async (req, res, next) => {
     try {
@@ -7,17 +11,17 @@ const getProfile = async (req, res, next) => {
         if (!me) return res.status(404).json({message: 'مش موجود!'});
         res.status(200).json(me);
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 
 const updateProfile = async (req, res, next) => {
     try {
         const id = req.donor.id;
-        await Donor.update(req.body, {where: {Donor_ID: id}});
+        await Donor.update(pick(req.body, EDITABLE_FIELDS), {where: {Donor_ID: id}});
         res.status(200).json({message: 'تم التعديل!'});
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 
@@ -29,7 +33,7 @@ const saveFcmToken = async (req, res) => {
         await Donor.update({FCM_Token: fcm_token}, {where: {Donor_ID: id}});
         res.status(200).json({message: 'تم الحفظ!'});
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 

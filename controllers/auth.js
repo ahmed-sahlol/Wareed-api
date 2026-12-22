@@ -1,6 +1,7 @@
 const Donor = require('../models/Donor');
 const jwt = require('jsonwebtoken');
-const SECRET = 'warid_secret';
+const env = require('../config/env');
+const {sendError} = require('../utils/errors');
 
 const validateNationalId = (National_ID) => {
     if (!National_ID) return 'الرقم القومي مطلوب!';
@@ -22,10 +23,7 @@ const register = async (req, res) => {
         });
         res.status(201).json({message: 'تم التسجيل!', donor});
     } catch (err) {
-        console.log('Error:', JSON.stringify(err, null, 2));
-        res.status(500).json({
-            error: err.message, sql: err.sql, original: err.parent?.message
-        });
+        sendError(res, err);
     }
 };
 
@@ -36,10 +34,10 @@ const login = async (req, res, next) => {
         if (nationalIdError) return res.status(400).json({message: nationalIdError});
         const donor = await Donor.findOne({where: {National_ID}});
         if (!donor) return res.status(400).json({message: 'مش موجود!'});
-        const token = jwt.sign({id: donor.Donor_ID}, SECRET, {expiresIn: '7d'});
+        const token = jwt.sign({id: donor.Donor_ID}, env.JWT_SECRET, {expiresIn: '7d'});
         res.status(200).json({message: 'تم الدخول!', token});
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 }
 module.exports = {register, login};

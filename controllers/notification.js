@@ -1,6 +1,7 @@
 const Notification = require('../models/Notification');
 const DonationRequest = require('../models/DonationRequest');
-const admin = require('../firebase');
+const {getAdmin} = require('../firebase');
+const {sendError} = require('../utils/errors');
 const Donor = require('../models/Donor');
 
 const statusMap = {1: 'pending', 2: 'approved', 3: 'rejected', 4: 'completed'};
@@ -16,7 +17,7 @@ const getNotifications = async (req, res) => {
         }));
         res.status(200).json({unreadCount: unread.length, notifications: mappedNotifications});
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 
@@ -32,7 +33,7 @@ const getAllNotifications = async (req, res) => {
         }));
         res.status(200).json({notifications: mappedNotifications});
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 
@@ -42,7 +43,7 @@ const markAsRead = async (req, res) => {
         await Notification.update({IsRead: true}, {where: {Donor_ID}});
         res.status(200).json({message: 'تم تحديث الإشعارات!'});
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 
@@ -52,10 +53,10 @@ const sendPushNotification = async (req, res) => {
         const donor = await Donor.findByPk(donor_id);
         if (!donor) return res.status(404).json({message: 'المتبرع مش موجود!'});
         if (!donor.FCM_Token) return res.status(400).json({message: 'مفيش token!'});
-        await admin.messaging().send({token: donor.FCM_Token, notification: {title: 'وريد', body: message}});
+        await getAdmin().messaging().send({token: donor.FCM_Token, notification: {title: 'وريد', body: message}});
         res.status(200).json({message: 'تم إرسال الإشعار!'});
     } catch (err) {
-        res.status(500).json({error: err.message});
+        sendError(res, err);
     }
 };
 
