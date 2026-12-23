@@ -235,4 +235,4 @@ Fifteen API tests run against in-memory SQLite, so no SQL Server instance is nee
 - **Login uses the national ID only** (no password or OTP), a trade-off of the original mobile flow. The next step would be a one-time code sent by SMS.
 - **Blood bank passwords** are stored exactly as the shared database and the web platform expect. Hashing them requires changing both services together.
 - **The shared database couples the two services.** Schema changes must be coordinated between them.
-- **Firebase and the live SQL Server connection** are not covered by the automated tests.
+- **The live SQL Server connection and the real Firebase service** are not covered by the automated tests (SQLite and a Firebase fake are used).
