@@ -217,7 +217,16 @@ Request status values: `pending`, `approved`, `rejected`, `completed`.
 npm test
 ```
 
-Eight API tests run against in-memory SQLite, so no SQL Server instance is needed. They cover registration validation, token checks, field whitelisting, owner-only access, service-key protection, the 90-day donation interval, the weight check, the emergency-stock endpoint, and generic error responses.
+Fifteen API tests run against in-memory SQLite, so no SQL Server instance is needed, and Firebase is replaced by a fake that records the messages it is asked to send. They cover:
+
+- registration validation, token checks, field whitelisting, and owner-only access;
+- service-key protection of the back-office routes;
+- donation eligibility: the 90-day interval, and the weight, anemia and health checks;
+- request ownership, unknown banks, and the donor's own request list;
+- the emergency-stock endpoint, and blood bank listing, filtering, update and delete (bank passwords are never returned);
+- the notification inbox (own notifications only, request status, unread count, mark as read);
+- FCM token storage, and push notifications (success, missing token, unknown donor, and a Firebase failure);
+- rate limiting on login and registration, and generic error responses.
 
 ---
 
